@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="300">
+    <title>Quant Enterprise Pro Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-color: #0f172a; --card-bg: #1e293b; --text-color: #f8fafc;
+            --accent-color: #38bdf8; --success-color: #22c55e;
+        }
+        body { background-color: var(--bg-color); color: var(--text-color); font-family: system-ui; margin: 0; padding: 20px; }
+        .header { text-align: center; padding: 20px 0; border-bottom: 2px solid var(--accent-color); margin-bottom: 30px; }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .card { background-color: var(--card-bg); border-radius: 12px; padding: 20px; }
+        .full-width { grid-column: span 2; }
+        .stat { font-size: 2.5rem; font-weight: bold; color: var(--success-color); }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 12px; border-bottom: 1px solid #334155; }
+        .chart-container { position: relative; height: 300px; width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📈 QUANT ENTERPRISE GLOBAL PRO</h1>
+        <p>Status: <span style="color: var(--success-color)">ACTIVE OPS</span> | 2026-05-16 13:46:11</p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h2>🏛️ PORTFOLIO PERFORMANCE</h2>
+            <div class="chart-container">
+                <canvas id="equityChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📊 CORE STATS</h2>
+            <div class="stat">57</div>
+            <p>Executed Automated Trades</p>
+            <p>Last Sync: 2026-05-16 13:13:22</p>
+            <div style="margin-top:20px; padding:10px; background:#0f172a; border-radius:8px;">
+                <p>Global Connectivity: <span style="color:var(--success-color)">STABLE</span></p>
+                <p>Market Coverage: A-Share + US-Tech</p>
+            </div>
+        </div>
+
+        <div class="card full-width">
+            <h2>📡 LIVE SIGNALS RADAR</h2>
+            <table>
+                <thead>
+                    <tr><th>STRATEGY</th><th>SYMBOL</th><th>NAME</th></tr>
+                </thead>
+                <tbody><tr><td colspan='3' style='text-align:center;'>NO ACTIVE SIGNALS</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('equityChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ["Start", "Trade 1", "Trade 2", "Trade 3", "Trade 4", "Trade 5", "Trade 6", "Trade 7", "Trade 8", "Trade 9", "Trade 10", "Trade 11", "Trade 12", "Trade 13", "Trade 14", "Trade 15", "Trade 16", "Trade 17", "Trade 18", "Trade 19", "Trade 20"],
+                datasets: [{
+                    label: 'Equity Curve (CNY)',
+                    data: [100000, 99995, 100000, 100015, 100040, 100075, 100120, 100175, 100240, 100315, 100400, 100495, 100600, 100715, 100840, 100975, 101120, 101275, 101440, 101615, 101800],
+                    borderColor: '#38bdf8',
+                    backgroundColor: 'rgba(56, 189, 248, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { grid: { color: '#334155' }, ticks: { color: '#94a3b8' } },
+                    x: { grid: { display: false }, ticks: { color: '#94a3b8' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+    

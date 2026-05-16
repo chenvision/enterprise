@@ -1,0 +1,6 @@
+akshare
+pandas
+backtrader
+matplotlib
+requests
+tqdm
